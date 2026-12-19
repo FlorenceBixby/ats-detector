@@ -1,0 +1,23 @@
+# Keeps the Vercel stack out: docs/AGENT_RULES.md.
+name: No Vercel stack
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  no-vercel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Test the check
+        run: node scripts/no-vercel.selftest.mjs
+      - name: No Vercel stack
+        run: node scripts/no-vercel.mjs
